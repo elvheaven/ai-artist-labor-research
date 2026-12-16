@@ -1,0 +1,12 @@
+group,item_id,source,label,value_pct,n,status,wilson_lo,wilson_hi
+Loss of work or income (RQ1),JIA-08,Jiang,Income diminished,54.0,378.0,fulltext_cross_checked,48.96,58.96
+Loss of work or income (RQ1),JIA-09,Jiang,Job security diminished,75.0,378.0,fulltext_cross_checked,70.4,79.1
+Loss of work or income (RQ1),JIA-10,Jiang,Income opport. diminished,90.0,378.0,fulltext_cross_checked,86.56,92.63
+Loss of work or income (RQ1),JIA-14,Jiang,Work/business disrupted,61.0,378.0,fulltext_cross_checked,56.0,65.78
+Loss of work or income (RQ1),AOI-01,AOI,Client chose AI over me,46.0,549.0,abstract_or_secondary,41.87,50.18
+Loss of work or income (RQ1),AOI-03,AOI,Income more than halved,22.0,549.0,abstract_or_secondary,18.74,25.65
+Loss of work or income (RQ1),SOA-01,SoA,Already lost work,26.0,,abstract_or_secondary,,
+Control proxies (RQ3),JIA-15,Jiang,Own negotiation power down,57.0,378.0,fulltext_single_read,51.96,61.9
+Control proxies (RQ3),JIA-16,Jiang,Collective power down,26.0,378.0,fulltext_single_read,21.84,30.65
+Control proxies (RQ3),AOI-06,AOI,Asked to redraw AI images,36.0,549.0,abstract_or_secondary,32.09,40.1
+Control proxies (RQ3),LOV-Q1,Lovato,AI threatens art workers,61.87,459.0,fulltext_cross_checked,57.35,66.2

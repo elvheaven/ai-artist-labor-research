@@ -1,0 +1,15 @@
+bib_key,short_name,review_status,design,data_or_population,period,outcomes,rq,tier,access,origin,extracted_rows
+huiShortTermEffectsGenerative2024,Hui et al.,peer-reviewed journal,DiD (freelancer and month FE),"Upwork, ~81k image-related freelancers",2022-01 to 2023-04,"jobs, income",RQ1,A,full text,initial library,13
+demirciWhoAIReplacing2025,Demirci et al.,peer-reviewed journal,DiD (job posts),"freelance job posts, ~1.4M",2021-07 to 2023-07,image-related job posts,RQ1,A,abstract/excerpts,initial library,5
+LaborMarketEffect,Makridis,peer-reviewed journal,event study (occupational exposure),"U.S. artistic occupations (OEWS, ACS)",2017 to 2024,"earnings, employment, hours",RQ1,A,author summaries,initial library,3
+goldbergGenerativeAiEquilibrium2025,Goldberg and Lam,working paper (not reviewed),DiD (market-month),"stock-image marketplace, 1,841 markets",about 2022-01 to 2024-01,"human-made sales, images, authors",RQ2,A,full text,initial library,16
+jiangHowProfessionalVisual2026,Jiang et al. (2026),peer-reviewed extended abstract,survey + open-text themes,378 professional visual artists,n/r,"income, job security, negotiation power",RQ1/RQ3,B,full text,initial library,35
+lovatoForegroundingArtistOpinions2024,Lovato et al.,peer-reviewed proceedings,survey (Likert),"459 respondents, 214 professional artists",n/r,"threat, consent, ownership",RQ3,B,full text,initial library,41
+kyiGovernanceGenerativeAI2025,Kyi et al.,peer-reviewed proceedings,semi-structured interviews,20 creative workers (7 visual),n/r,"consent, credit, compensation, governance",RQ3,B,full text,initial library,8
+aoiAIFutureIllustration2026,AOI survey,professional-body survey,member survey,549 UK illustrators,2026,"lost work, income, client AI use",RQ1/RQ3,B,press reports,gap search,10
+societyAuthorsAISurvey2024,SoA survey,professional-body survey,member survey,787 responses (illustrator n not stated),2024,lost work,RQ1,B,press reports,gap search,2
+zhouGenerativeArtificialIntelligence2024,Zhou and Lee,peer-reviewed journal,event-study DiD,"art-sharing platform, >53k users",to mid-2023,"output, peer-rated value",context,C,full text,initial library,9
+teutloffWinnersLosersGenerative2025,Teutloff et al.,peer-reviewed journal,DiD (skill clusters),"freelance platform, 116 skill clusters",2021-01 to 2023-09,postings in text-based clusters,context,C,full text,gap search,5
+jiangAIArtIts2023,Jiang et al. (2023),peer-reviewed proceedings,position paper,none,n/a,harms to artists (conceptual),framing,D,abstract,initial library,0
+shanGlazeProtectingArtists2023,Shan et al.,peer-reviewed proceedings,system paper + user study,"1,156 artists (tool evaluation)",n/a,tool efficacy,framing,D,abstract,initial library,0
+liuArgumentsRiseArtificial2023,Liu,peer-reviewed journal,theoretical essay,none,n/a,creativity of AI art (conceptual),framing,D,abstract,initial library,0
