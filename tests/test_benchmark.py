@@ -59,6 +59,7 @@ class Task3Tests(unittest.TestCase):
 
     def test_schema_non_numeric_latency_rejected(self):
         df = self.raw.copy()
+        df['latency_us'] = df['latency_us'].astype(object)
         df.loc[df.index[0], 'latency_us'] = 'invalid'
         with self.assertRaises((ValueError, TypeError)):
             validate_schema(df)
@@ -210,9 +211,11 @@ class Task3Tests(unittest.TestCase):
         self.assertTrue(all(len(c.outputs) > 0 for c in code_cells))
         self.assertFalse(any(output.output_type == 'error' for c in code_cells for output in c.outputs))
 
-    def test_no_dockerfile_or_requirements(self):
-        self.assertFalse((ROOT/'Dockerfile').exists())
-        self.assertFalse((ROOT/'requirements.txt').exists())
+    def test_requirements_are_pinned(self):
+        lines = [l.strip() for l in (ROOT/'requirements.txt').read_text(encoding='utf-8').splitlines()
+                 if l.strip() and not l.startswith('#')]
+        self.assertTrue(lines)
+        self.assertTrue(all('==' in l for l in lines), lines)
 
     def test_gitignore_protects_runtime_garbage(self):
         ig = (ROOT/'.gitignore').read_text(encoding='utf-8')

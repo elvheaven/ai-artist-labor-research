@@ -1,0 +1,8 @@
+summary,result,problem
+Mean of Delta (rows),-16.0%,range -31.5 to -2.1 hidden
+Fixed effect (Eq. 5),"-3.1% [-4.0, -2.2]",90% of weight on HUI-01
+Random effects (DL),"-15.7% [-23.6, -7.0]","tau2=0.0112; 95% PI [-42.0, 22.3]"
+Heterogeneity,"Q=93.1 (df=4), I2=96%",no common effect
+Leave out Goldberg-Lam,"FE -2.3%, RE -3.1%",magnitude set by one study
+Leave out Hui,"FE -23.3%, RE -24.0%",magnitude set by one study
+Adopted protocol,3 of 4 studies decline,no magnitude summary

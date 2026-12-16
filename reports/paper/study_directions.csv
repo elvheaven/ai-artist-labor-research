@@ -1,0 +1,6 @@
+study,rq,human_side_outcome,direction,rows_in_data,rows_with_se,note
+Hui,RQ1,"jobs, income",decline,13,11,SE reported
+Demirci,RQ1,image-related job posts,decline,5,0,no SE (abstract)
+Makridis,RQ1,artists' earnings,no clear change,3,0,no magnitude (summaries)
+Goldberg-Lam,RQ2,"human-made sales, images, authors",decline,16,11,SE reported; all-asset sales rise
+Teutloff,context,text-skill postings,decline,5,2,adjacent: graphic design is a control

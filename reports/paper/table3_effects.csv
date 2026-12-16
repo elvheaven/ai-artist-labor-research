@@ -1,0 +1,11 @@
+effect_id,source,label,rq,estimate_unit,window,comparison_group,estimate,se,delta_pct,ci_lo,ci_hi,reported_pct,direction,verification_status
+HUI-01,Hui,Hui: jobs/month,RQ1,IHS coefficient,2022-01 to 2023-04,Less-affected occupations on the same platform,-0.021,0.005,-2.0781,-3.033,-1.1138,-2.1,negative,fulltext_cross_checked
+HUI-02,Hui,Hui: income/month,RQ1,IHS coefficient,2022-01 to 2023-04,Less-affected occupations on the same platform,-0.052,0.019,-5.0671,-8.5373,-1.4652,-5.2,negative,fulltext_cross_checked
+DEM-01,Demirci,Demirci: image-related posts,RQ1,percent (as stated in abstract),2021-07 to 2023-07 (secondary),Not confirmed from full text,-17.0,,-17.0,,,-17,negative,abstract_or_secondary
+DEM-03,Demirci,Demirci: graphic-design posts,RQ1,percent (as printed in working paper text),Within about a year after introduction (as worded in the excerpt),Manual-intensive jobs,-18.49,,-18.49,,,-18.49,negative,abstract_or_secondary
+MAK-01,Makridis,Makridis: artists' earnings,RQ1,direction only,2017-2024,Less-exposed artistic occupations,,,,,,,null_or_positive,abstract_or_secondary
+GL-01,Goldberg-Lam,Goldberg–Lam: human sales,RQ2,log points,Approx. 2022-01 to 2024-01 (read off Fig. III axis; not stated in text),Branded (editorial) markets,-0.379,0.058,-31.5454,-38.9012,-23.3041,,negative,fulltext_single_read
+GL-04,Goldberg-Lam,Goldberg–Lam: human images,RQ2,log points,Approx. 2022-01 to 2024-01 (read off Fig. III axis; not stated in text),Branded (editorial) markets,-0.217,0.05,-19.507,-27.021,-11.2194,about -20% (text),negative,fulltext_cross_checked
+GL-05,Goldberg-Lam,Goldberg–Lam: human authors,RQ2,log points,Approx. 2022-01 to 2024-01 (read off Fig. III axis; not stated in text),Branded (editorial) markets,-0.247,0.035,-21.8859,-27.0648,-16.3393,about -22% (text),negative,fulltext_cross_checked
+GL-10,Goldberg-Lam,Goldberg–Lam: all sales,RQ2,log points,Approx. 2022-01 to 2024-01 (read off Fig. III axis; not stated in text),Branded (editorial) markets,0.39,0.054,47.6981,32.8648,64.1874,+39% total sales (intro),positive,fulltext_cross_checked
+TEU-01,Teutloff,Teutloff: text-skill posts,RQ1,log points,2021-01 to 2023-09 (weekly),Unaffected clusters (45),-0.28,0.09,-24.4216,-36.6438,-9.8417,-24,negative,fulltext_single_read

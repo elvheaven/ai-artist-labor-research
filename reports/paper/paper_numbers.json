@@ -1,0 +1,119 @@
+{
+  "library_records": 14,
+  "library_by_tier": {
+    "A": 4,
+    "B": 5,
+    "C": 2,
+    "D": 3
+  },
+  "library_peer_reviewed": 11,
+  "effect_rows": 51,
+  "survey_rows": 76,
+  "themes": 20,
+  "effect_rows_with_se": 24,
+  "verification": {
+    "Effect estimates": {
+      "fulltext_cross_checked": 10,
+      "fulltext_single_read": 32,
+      "abstract_or_secondary": 9,
+      "not_retrieved": 0,
+      "total": 51
+    },
+    "Survey rows": {
+      "fulltext_cross_checked": 25,
+      "fulltext_single_read": 39,
+      "abstract_or_secondary": 12,
+      "not_retrieved": 0,
+      "total": 76
+    },
+    "Qualitative themes": {
+      "fulltext_cross_checked": 0,
+      "fulltext_single_read": 20,
+      "abstract_or_secondary": 0,
+      "not_retrieved": 0,
+      "total": 20
+    }
+  },
+  "pooling": {
+    "k_rows": 5,
+    "k_studies": 2,
+    "mean_delta_pct": -16.016717861699895,
+    "range_delta_pct": [
+      -31.545438733372176,
+      -2.078103543054044
+    ],
+    "fe_pct": -3.07946847970082,
+    "fe_ci_pct": [
+      -3.9779748458943387,
+      -2.172554524844228
+    ],
+    "fe_log_points": -0.03127880594111048,
+    "max_weight_row": "HUI-01",
+    "max_weight_share_pct": 90.32674046679423,
+    "Q": 93.14309496849859,
+    "df": 4,
+    "I2_pct": 95.70553243764036,
+    "re_pct": -15.739027511414772,
+    "re_ci_pct": [
+      -23.62621284740247,
+      -7.037325901670388
+    ],
+    "re_log_points": -0.17125138798251793,
+    "tau2": 0.011200225760121817,
+    "re_pi_pct": [
+      -41.95464070157251,
+      22.31660843409511
+    ],
+    "leave_one_study_out": {
+      "without_Goldberg-Lam": {
+        "k": 2,
+        "fe_pct": -2.2745111501485615,
+        "re_pct": -3.0602607285455496
+      },
+      "without_Hui": {
+        "k": 3,
+        "fe_pct": -23.279118653897648,
+        "re_pct": -23.966239955369662
+      }
+    },
+    "cross_checked_only": {
+      "ids": [
+        "HUI-01",
+        "HUI-02",
+        "GL-04",
+        "GL-05"
+      ],
+      "fe_pct": -2.8514432873398055,
+      "re_pct": -11.742602562531301,
+      "I2_pct": 94.73294757575599
+    }
+  },
+  "study_directions": {
+    "core_studies": 4,
+    "core_declines": 3
+  },
+  "survey_loss_range_pct": [
+    22.0,
+    90.0
+  ],
+  "survey_items_in_fig3": 11,
+  "wilson_width_pp": [
+    6.071656206545001,
+    9.998305741234482
+  ],
+  "lovato_likert_row_sums": {
+    "LOV-Q1": 100.0,
+    "LOV-Q2": 100.0,
+    "LOV-Q3": 100.22,
+    "LOV-Q4a": 102.62,
+    "LOV-Q4b": 102.62,
+    "LOV-Q4c": 102.39
+  },
+  "rows_with_flagged_source_inconsistency": {
+    "effects": [
+      "TEU-02"
+    ]
+  },
+  "gl10_authors_print_pct": 39.0,
+  "gl10_eq2_pct": 47.69807938826427
+}
