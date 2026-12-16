@@ -35,3 +35,10 @@ data/processed/*
 
 # Local untracked benchmark captures (keep the committed small reproducible demo)
 data/raw/local_*.jsonl
+
+# LaTeX build files (paper/main.pdf itself is committed)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

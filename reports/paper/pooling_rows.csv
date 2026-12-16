@@ -1,0 +1,6 @@
+effect_id,study,outcome,estimate,se,delta_pct,weight_fe,verification_status
+HUI-01,Hui,Monthly number of jobs (IHS),-0.021,0.005,-2.0781,0.9033,fulltext_cross_checked
+HUI-02,Hui,Monthly income (IHS),-0.052,0.019,-5.0671,0.0626,fulltext_cross_checked
+GL-01,Goldberg-Lam,"Human (non-GenAI) sales, log(sold+1), Post 7+",-0.379,0.058,-31.5454,0.0067,fulltext_single_read
+GL-04,Goldberg-Lam,"Human (non-GenAI) images, log(images+1), Post 7+",-0.217,0.05,-19.507,0.009,fulltext_cross_checked
+GL-05,Goldberg-Lam,"Human (non-GenAI) authors, log(authors+1), Post 7+",-0.247,0.035,-21.8859,0.0184,fulltext_cross_checked

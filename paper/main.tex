@@ -1,0 +1,229 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+
+\begin{document}
+
+\title{What Secondary Evidence Says About Generative AI and Commercial Visual Artists: A Mixed-Methods Synthesis}
+
+\author{\IEEEauthorblockN{Zhanerke Abdumalik, Zhansaya Baikenova}
+\IEEEauthorblockA{Research Methods in IT, course project (camera-ready)\\
+Code and data: \url{https://github.com/elvheaven/ai-artist-labor-research}}}
+
+\maketitle
+
+\begin{abstract}
+Evidence on how generative image models affect commercial visual artists is scattered across platform econometric studies, surveys and interviews with different outcomes and units. From a documented convenience library of 14 sources we ask what it supports about paid work (RQ1), sales of human-made assets (RQ2) and artists' control over their work (RQ3). We extracted 51 reported estimates, 76 survey rows and 20 themes, each with its source location and verification status, without pooling unlike outcomes. Three of four studies on image-related work or artists report declines: $-2\%$ to $-5\%$ in jobs and income on one freelance platform, $-17\%$ in image-related job posts (abstract-level, provisional) and $-31.5\%$ in human-made sales on one stock-image marketplace, where total sales rose by $47.7\%$; U.S.\ occupation data show no clear earnings change. Across seven loss-related items in self-selected surveys, 22\% to 90\% of respondents report losses. Naive pooling gives $-3.1\%$ (fixed effect) or $-15.7\%$ (random effects, prediction interval crossing zero): the evidence supports a direction on the studied platforms, not a transferable magnitude.
+\end{abstract}
+
+\begin{IEEEkeywords}
+generative AI, visual artists, freelance labor markets, secondary data, mixed-methods synthesis, evidence extraction
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+Generative models raise productivity in many tasks~\cite{brynjolfssonGenerativeAIWork2025}. For commercial visual artists, who sell work per commission or per asset, the same tools raise concerns about displaced work, uncompensated use of training data and loss of control over creative direction~\cite{jiangAIArtIts2023}.
+
+Platform studies estimate effects on jobs, job posts and sales~\cite{huiShortTermEffectsGenerative2024,demirciWhoAIReplacing2025,goldbergGenerativeAiEquilibrium2025}; one occupational study examines U.S.\ artists~\cite{LaborMarketEffect}; surveys and interviews document experienced losses and attitudes~\cite{lovatoForegroundingArtistOpinions2024,jiangHowProfessionalVisual2026,kyiGovernanceGenerativeAI2025,aoiAIFutureIllustration2026}. Existing reviews of generative AI in creative work map perception, evaluation and human--AI collaboration~\cite{heiglGenerativeAICreative2025} or bibliometric trends~\cite{bervarGenerativeAICreative2026}; to our knowledge, neither extracts and compares reported labor-market and sales estimates.
+
+\textbf{Gap.} No transparent synthesis shows which claims about commercial visual artists the published secondary estimates can and cannot support, and the main risk is naive pooling of incomparable numbers. We address three questions:
+\begin{itemize}
+\item \textbf{RQ1:} What does the evidence say about paid work of image-related freelancers and artists?
+\item \textbf{RQ2:} What does it say about sales of human-made assets?
+\item \textbf{RQ3:} What do the available proxies (negotiation power, client-imposed AI imagery, governance themes) indicate about artists' control over their work?
+\end{itemize}
+
+\textbf{Contributions.} (1)~An open evidence base of 51 estimates, 76 survey rows and 20 themes with source location and verification status; (2)~a comparability rule (Eq.~\eqref{eq:comp}) under which unlike outcomes are not pooled, except in one illustrative baseline (Sec.~\ref{sec:pool}); (3)~a joint display with stated convergence criteria (Table~\ref{tab:joint}); (4)~an audit of internal inconsistencies in the sources.
+
+\section{Methodology}\label{sec:method}
+\subsection{Library, Selection and Tiers}
+The library is a \emph{convenience sample}, not a systematic search: 11 records assembled in an earlier course stage, plus three added by targeted web search to fill gaps found in a source assessment (a second platform-demand study~\cite{teutloffWinnersLosersGenerative2025} and two illustrator surveys~\cite{aoiAIFutureIllustration2026,societyAuthorsAISurvey2024}). No database protocol or flow diagram exists, so we do not claim PRISMA conformance. Each source is assigned one tier by design and relevance: \textbf{A}, a comparison-group design on image-related work, sales or artist occupations; \textbf{B}, primary survey or interview data from artists or creative workers; \textbf{C}, a comparison-group design on an adjacent outcome or population; \textbf{D}, no empirical data on labor outcomes. Table~\ref{tab:library} lists all 14 sources; 11 are peer-reviewed, one is an unreviewed working paper and two are professional-body surveys known only through press reports.
+
+\begin{table}[t]
+\caption{The 14-source library (tier, access, extracted rows).}\label{tab:library}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.39\columnwidth}clr@{}}
+\toprule
+Source & Design; data; period & Tier & Access & Rows\\
+\midrule
+Hui~\cite{huiShortTermEffectsGenerative2024} & DiD; Upwork freelancers; 22--23 & A & full & 13\\
+Demirci~\cite{demirciWhoAIReplacing2025} & DiD; job posts; 21--23 & A & abstract & 5\\
+Makridis~\cite{LaborMarketEffect} & event study; U.S.\ artists; 17--24 & A & summary & 3\\
+Goldberg--Lam~\cite{goldbergGenerativeAiEquilibrium2025} & DiD; stock images; 22--24; WP & A & full & 16\\
+Jiang 2026~\cite{jiangHowProfessionalVisual2026} & survey, themes; 378 artists & B & full & 35\\
+Lovato~\cite{lovatoForegroundingArtistOpinions2024} & survey; 459 respondents & B & full & 41\\
+Kyi~\cite{kyiGovernanceGenerativeAI2025} & interviews; 20 workers & B & full & 8\\
+AOI~\cite{aoiAIFutureIllustration2026} & survey; 549 illustrators; 2026 & B & press & 10\\
+SoA~\cite{societyAuthorsAISurvey2024} & survey; 787 responses; 2024 & B & press & 2\\
+Zhou--Lee~\cite{zhouGenerativeArtificialIntelligence2024} & event study; art platform & C & full & 9\\
+Teutloff~\cite{teutloffWinnersLosersGenerative2025} & DiD; text-skill posts; 21--23 & C & full & 5\\
+Jiang 2023, Shan, Liu~\cite{jiangAIArtIts2023,shanGlazeProtectingArtists2023,liuArgumentsRiseArtificial2023} & position, tool, essay & D & abstract & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extraction and Verification Procedure}
+Page text was retrieved with an AI-assisted web-page reader, and one coder recorded every number with its location (table, figure or page) in the source. Each row has one of four statuses: \emph{cross-checked} (confirmed a second way: a second read, a percentage stated in the paper's text, or an independent report), \emph{single read}, \emph{abstract/secondary}, or \emph{not retrieved}. Table~\ref{tab:status} gives the counts. An audit script validates the schema, vocabularies, unique identifiers and bibliography keys of all 147 rows. Themes are copied with the authors' own support wording, not recoded.
+
+
+\begin{table}[t]
+\caption{Rows by verification status.}\label{tab:status}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Table & Cross-chk. & Single & Abstr./sec. & Not retr. & Total\\
+\midrule
+Effect estimates & 10 & 32 & 9 & 0 & 51\\
+Survey rows & 25 & 39 & 12 & 0 & 76\\
+Qualitative themes & 0 & 20 & 0 & 0 & 20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formulation}
+An evidence unit is $u=(s,d,m,g,c,w,\hat b,\hat\sigma)$: source, outcome domain, measurement unit, population, comparison group, time window, reported estimate and reported standard error (possibly missing). Two units are comparable only if
+\begin{equation}
+C(u_i,u_j)=\mathbf{1}\!\left[d_i{=}d_j\wedge m_i{=}m_j\wedge g_i{=}g_j\wedge c_i{=}c_j\wedge w_i{=}w_j\right]. \label{eq:comp}
+\end{equation}
+Eq.~\eqref{eq:comp} holds for almost no pair, so estimates are reported side by side. For coefficients on log outcomes, the percentage change and its interval~\cite{halvorsenInterpretationDummyVariables1980} are
+\begin{align}
+\Delta_i &= 100\left(e^{\hat b_i}-1\right), \label{eq:pct}\\
+\mathrm{CI}_i &= \left[100\left(e^{\hat b_i-1.96\hat\sigma_i}-1\right),\,100\left(e^{\hat b_i+1.96\hat\sigma_i}-1\right)\right]. \label{eq:ci}
+\end{align}
+For inverse-hyperbolic-sine (IHS) outcomes (Hui et al.) Eq.~\eqref{eq:pct} is only an approximation that depends on the outcome's scale and its share of zeros~\cite{bellemareElasticitiesInverseHyperbolic2020}. The authors' printed value is always shown beside $\Delta$. For a survey share $\hat p$ from $n$ respondents we report the Wilson interval~\cite{wilsonProbableInferenceLaw1927}
+\begin{equation}
+\frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}},\quad z=1.96. \label{eq:wilson}
+\end{equation}
+Item-level denominators are not reported, so $n$ is the survey total and intervals describe precision only; the self-selected samples support no population inference.
+
+\section{Results and Discussion}\label{sec:results}
+\subsection{Effects on Paid Work and Sales}
+Table~\ref{tab:effects} and Fig.~\ref{fig:forest} list the RQ1 and RQ2 estimates against each study's comparison group: less-exposed Upwork occupations (Hui et al.), manual-intensive job posts (Demirci et al.), less-exposed U.S.\ artistic occupations (Makridis), and, for Goldberg and Lam, \emph{branded} (editorial) markets of the same platform that were not eligible for generated images; ``Post 7+'' means seven or more months after the policy announcement.
+
+\begin{table}[t]
+\caption{Reported effects with $\Delta$ from Eq.~\eqref{eq:pct}; ``Printed'' is the authors' own figure; n/r: not reported in the material read.}
+\label{tab:effects}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.17\columnwidth}rrr@{}}
+\toprule
+Source: outcome & Form; window & $\hat b$ (SE) & $\Delta$\,\% & Printed\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{RQ1: paid work}}\\
+Hui~\cite{huiShortTermEffectsGenerative2024}: jobs/month & IHS; 22--23 & $-0.021$ (0.005) & $-2.1$ & $-2.1$\\
+Hui: income/month & IHS; 22--23 & $-0.052$ (0.019) & $-5.1$ & $-5.2$\\
+Demirci~\cite{demirciWhoAIReplacing2025}: image posts & n/r; 21--23 & n/r & -- & $-17.0$\\
+Demirci: graphic design & n/r; 21--23 & n/r & -- & $-18.5$\\
+Makridis~\cite{LaborMarketEffect}: earnings & n/r; 17--24 & n/r & -- & $\approx 0$\\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{RQ2: human-made assets (Post 7+)}}\\
+Goldberg--Lam~\cite{goldbergGenerativeAiEquilibrium2025}: human sales & log & $-0.379$ (0.058) & $-31.5$ & n/r\\
+Goldberg--Lam: human images & log & $-0.217$ (0.050) & $-19.5$ & $\approx -20$\\
+Goldberg--Lam: human authors & log & $-0.247$ (0.035) & $-21.9$ & $\approx -22$\\
+Goldberg--Lam: all sales & log & $+0.390$ (0.054) & $+47.7$ & $+39$\\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Context: adjacent skills (tier C)}}\\
+Teutloff~\cite{teutloffWinnersLosersGenerative2025}: text-skill posts & log; 21--23 & $-0.28$ (0.09) & $-24.4$ & $-24$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_forest.pdf}
+\caption{Changes with 95\% intervals from the authors' standard errors (Eq.~\eqref{eq:ci}). Dark: rows in Table~\ref{tab:pool}; orange: SE reported but not pooled (all-asset total, adjacent skills); hollow: no SE.}
+\label{fig:forest}
+\end{figure}
+
+\emph{RQ1.} On Upwork, image-related freelancers had about 2\% fewer jobs and 5\% lower income per month than less-exposed occupations. Demirci et al.\ report $-17\%$ image-related posts; we read only the abstract and excerpts, so this is provisional. Makridis finds no clear earnings change for exposed U.S.\ artistic occupations, with some specifications slightly positive, and weaker 2023 employment growth for some of them. We attribute the platform--occupation difference to different populations and outcomes, not to a contradiction. Teutloff et al.\ ($-24\%$ postings) is context only: graphic design is in their control group.
+
+\emph{RQ2.} In the single quantitative source, human-made sales fell by about 31.5\%, and human images and authors by about 20\%, while \emph{all} sales rose by 47.7\% (the authors print $+39\%$, the log-point value). The pattern may reflect a shift toward generated assets in a growing market, but the design cannot distinguish this from other explanations.
+
+\emph{Design appraisal.} All tier-A studies rely on parallel trends. Safeguards stated in the material read: Hui et al.\ cluster standard errors by occupation; Goldberg and Lam use market and month fixed effects with two-way clustering; Teutloff et al.\ add randomization inference and a placebo date. Demirci et al.\ and Makridis could not be appraised. We did not assess pre-trends formally; Hui, Demirci and Teutloff may use overlapping freelance-platform data, so they are never combined.
+
+\subsection{Surveys, Themes and Integration}
+Fig.~\ref{fig:survey} shows all seven items on experienced loss of work or income (no subgroup splits, prior-year or conditional items) and four RQ3 proxies. Samples differ: 378 professional visual artists (Jiang et al.), 459 respondents incl.\ 214 professional artists (Lovato et al.), 549 U.K.\ illustrators (AOI) and 787 SoA members with an unstated illustrator count, so no interval. Loss items range from 22\% (AOI: income more than halved) to 90\% (Jiang et al.: fewer income \emph{opportunities}). The 90\% item concerns perceived opportunities, while only 54\% report diminished income. Wilson intervals are 6--10 points wide, far smaller than the likely selection bias.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_survey.pdf}
+\caption{Survey shares with Wilson 95\% intervals (Eq.~\eqref{eq:wilson}); in parentheses: source and $n$. J = Jiang et al.~\cite{jiangHowProfessionalVisual2026}, AOI = Association of Illustrators~\cite{aoiAIFutureIllustration2026}, SoA = Society of Authors~\cite{societyAuthorsAISurvey2024}, L = Lovato et al.~\cite{lovatoForegroundingArtistOpinions2024}. Hollow: denominator not reported. Self-selected samples; not comparable across surveys.}
+\label{fig:survey}
+\end{figure}
+
+\emph{RQ3.} No instrument measures control directly, so we use proxies: 57\% report reduced individual negotiation power versus 26\% reduced collective power~\cite{jiangHowProfessionalVisual2026}, 36\% of illustrators were asked to copy or redraw AI images~\cite{aoiAIFutureIllustration2026}, and 62\% agree that AI models threaten art workers~\cite{lovatoForegroundingArtistOpinions2024}. Among the 12 themes of Jiang et al.\ and 8 of Kyi et al.~\cite{kyiGovernanceGenerativeAI2025}, client-imposed AI imagery, forced tool integration, proving human authorship, missing AI policies and weak worker voice show perceived pressure on control; without a pre-period they cannot show a decline.
+
+Table~\ref{tab:joint} integrates both strands. Convergence is coded as \emph{agreement}, \emph{partial agreement}, \emph{silence} or \emph{dissonance}~\cite{farmerDevelopingImplementingTriangulation2006}, and each qualitative finding gets a confidence rating in the spirit of GRADE-CERQual~\cite{lewinApplyingGRADECERQualApproach2018}, based on the number of sources, theme counts and access.
+
+\begin{table*}[t]
+\caption{Joint display of quantitative and qualitative evidence by research question.}
+\label{tab:joint}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.075\textwidth}p{0.29\textwidth}p{0.28\textwidth}p{0.065\textwidth}p{0.18\textwidth}@{}}
+\toprule
+RQ & Quantitative evidence & Qualitative evidence & Conf. & Convergence\\
+\midrule
+RQ1\newline paid work & Jobs $-2.1\%$, income $-5.1\%$; posts $-17\%$ (provisional); earnings ${\approx}0$; surveys: 22--90\% losses & Client-imposed AI imagery, career pessimism, freelancers more exposed & moderate & Partial: platforms, surveys agree; occupation data null\\
+RQ2\newline sales & Human-made sales $-31.5\%$, all sales $+47.7\%$ (one marketplace, working paper) & Buyers at retail and conventions prefer human-made work; all 20 want pay for training use & low & Agreement on human sales; dissonance on total demand\\
+RQ3\newline control & No direct measure; proxies: 57\% less negotiation power, 36\% asked to redraw AI images & Forced tools, proving authorship, no AI policy, weak worker voice & low--mod. & Partial: perceived pressure, no measured change\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Baseline Comparison: Naive Pooling}\label{sec:pool}
+To show what Eq.~\eqref{eq:comp} protects against, we pool on purpose the $k=5$ rows that have a reported SE, a log-type outcome, the latest post window and a human-side volume outcome for image-related work or human-made assets (Hui jobs and income; Goldberg--Lam human sales, images and authors); all-asset totals, interaction terms and Teutloff's text skills are excluded. With $w_i=\hat\sigma_i^{-2}$,
+\begin{equation}
+\begin{split}
+\bar b&=\frac{\sum_i w_i\hat b_i}{\sum_i w_i},\quad Q=\sum_i w_i(\hat b_i-\bar b)^2,\\
+I^2&=100\%\cdot\max\!\left(0,\frac{Q-(k-1)}{Q}\right),
+\end{split}\label{eq:pool}
+\end{equation}
+and the DerSimonian--Laird random-effects mean uses $w_i^*=(\hat\sigma_i^2+\hat\tau^2)^{-1}$ with a 95\% prediction interval (PI)~\cite{dersimonianMetaanalysisClinicalTrials1986}. Means are in log points and converted by Eq.~\eqref{eq:pct}. The five rows come from only two studies and are not independent, so the exercise is illustrative and not a recommended estimator.
+
+\begin{table}[t]
+\caption{Naive pooling baseline ($k=5$ rows, 2 studies) vs.\ the adopted protocol; percent via Eq.~\eqref{eq:pct}.}\label{tab:pool}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.33\columnwidth}p{0.38\columnwidth}@{}}
+\toprule
+Summary & Result & Problem\\
+\midrule
+Mean of $\Delta$ & $-16.0\%$ & hides range $-31.5$ to $-2.1$\\
+Fixed effect (Eq.~\eqref{eq:pool}) & $-3.1\%$ $[-4.0,-2.2]$ & 90\% of weight on Hui jobs\\
+Random effects (DL) & $-15.7\%$ $[-23.6,-7.0]$ & $\hat\tau^2{=}0.011$; PI $[-42,+22]$\\
+Heterogeneity & $Q{=}93.1$ (4 df), $I^2{=}96\%$ & no common effect\\
+Hui only & FE $-2.3\%$, RE $-3.1\%$ & magnitude set\\
+Goldberg--Lam only & FE $-23.3\%$, RE $-24.0\%$ & by one study\\
+Adopted protocol & 3 of 4 studies decline & direction only, no magnitude\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pool} shows the problem. The fixed-effect mean is set by one precise row, the random-effects mean is five times larger with a PI that includes zero, and dropping either study moves the answer between about $-3\%$ and $-23\%$. We therefore summarize by effect direction per study, following the SWiM guideline~\cite{campbellSynthesisMetaanalysis2020}: of four studies on image-related work or artists, three report declines in a human-side outcome and one (Makridis) reports no clear change, while total sales on the Goldberg--Lam platform rose. Restricting the pool to cross-checked rows (dropping Goldberg--Lam human sales) gives $-2.9\%$ (FE) and $-11.7\%$ (RE), with the same direction.
+
+\subsection{Source Inconsistencies}
+The caveats recorded for all 147 rows show five discrepancies, stored with both values: Goldberg and Lam~\cite{goldbergGenerativeAiEquilibrium2025} give $+78\%$ and $+119\%$ for image output and print $+39\%$ for a coefficient of $0.39$ log points; Zhou and Lee~\cite{zhouGenerativeArtificialIntelligence2024} state a 25\% productivity gain while their results show $+50\%$ to $+100\%$ early on; Teutloff et al.~\cite{teutloffWinnersLosersGenerative2025} give 24\% and 25\% for the same headline (we use 24\%, from their results section); and three single-choice Likert rows in Lovato et al.~\cite{lovatoForegroundingArtistOpinions2024} (ownership items) sum to 102.4--102.6\%.
+
+\section{Limitations and Conclusion}\label{sec:conclusion}
+\subsection{Limitations and Threats to Validity}
+\emph{Selection:} the library is a convenience sample without a documented search or formal quality appraisal beyond tiers and the design notes above; surveys are self-selected and partly run by advocacy bodies; one source is an unreviewed working paper, and publication bias is likely. \emph{Internal validity:} one coder and one extraction pass per row; 32 of 51 effect rows are single-read, no inter-rater agreement is available, and Demirci et al.\ and Makridis were read only through abstracts and summaries. \emph{Construct validity:} ``image-related'' means design, image-editing and art categories on platforms; no source measures control directly. \emph{External validity:} mostly U.S.\ and U.K.\ evidence from a few, possibly overlapping platforms; the econometric data end between 2023 and 2024, while the surveys run from 2024 to 2026.
+
+\subsection{Reproducibility}
+The linked repository (MIT license; Python 3.13, pinned \texttt{requirements.txt}) holds the extracted tables, a data dictionary and all scripts. The command \texttt{python run\_all.py} regenerates Tables~\ref{tab:library}--\ref{tab:pool} and Figs.~\ref{fig:forest}--\ref{fig:survey}, writes the exact rows behind each table to \texttt{reports/paper/} and runs 41 automated tests.
+
+\subsection{Conclusion}
+On the studied platforms, human-side work and sales of image-related workers fell relative to less-exposed groups (RQ1, RQ2), while U.S.\ occupational earnings show no clear change and total marketplace sales rose. Surveys and interviews show experienced losses and perceived pressure on control (RQ3), not a measured change. The evidence supports a direction tied to named platforms and outcomes, not a general magnitude for ``artists''. Future work should extract the full tables of Demirci et al.\ and Makridis, add a second coder, pool only units satisfying Eq.~\eqref{eq:comp} with a multilevel model, and measure control with a pre-period.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
