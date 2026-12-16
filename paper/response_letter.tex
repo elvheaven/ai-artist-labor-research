@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[margin=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\rc}[2]{\par\medskip\noindent\textbf{#1}\quad\emph{#2}\par}
+\newcommand{\resp}[1]{\noindent\textbf{Response.} #1\par}
+\newcommand{\chg}[1]{\noindent\textbf{Change.} #1\par}
+\newcommand{\status}[1]{\textsf{\small[#1]}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Response to Reviewers}\\[3pt]
+Paper P943: \emph{What Secondary Evidence Says About Generative AI and Commercial Visual Artists: A Mixed-Methods Synthesis}\\[2pt]
+Zhanerke Abdumalik, Zhansaya Baikenova\\[2pt]
+Repository: \url{https://github.com/elvheaven/ai-artist-labor-research}
+\end{center}
+
+We thank both reviewers for careful and constructive reports. Both recommended Major Revision; we have revised the paper, the analysis code and the repository accordingly. Each comment is quoted in short form, followed by our response and the exact change.
+
+\textbf{Locations} refer to the revised paper. Because a new library table was added and the pipeline figure and Algorithm~1 were removed to stay within four pages, numbering changed: \textbf{Table I} = library (new), \textbf{Table II} = verification status (old Table I), \textbf{Table III} = effects (old Table II), \textbf{Table IV} = joint display (old Table III), \textbf{Table V} = pooling (old Table IV); \textbf{Fig.~1} = forest plot (old Fig.~2), \textbf{Fig.~2} = survey shares (old Fig.~3). Section II-B ``Extraction and Verification Procedure'' replaces old III-A ``Experimental Setup''.
+
+\textbf{Status tags:} \status{Done} fully implemented; \status{Partly} implemented as far as the data allow, with the remainder stated as a limitation.
+
+\section*{Summary of main changes}
+\begin{enumerate}\itemsep0pt
+\item The 14 sources are listed with design, tier, access and row counts (Table I); tier criteria are defined; the library is openly described as a convenience sample and the PRISMA claim is removed (R1-M1, R2-1).
+\item The pooling baseline has an explicit inclusion rule ($k=5$ rows, 2 studies), adds a DerSimonian--Laird random-effects mean with a prediction interval and leave-one-study-out checks, and is presented as an illustration only. ``6 of 6 negative'' is replaced by a study-level effect-direction count: 3 of 4 studies decline (R1-M2--M4, R2-4).
+\item Table III shows the functional form, window and the authors' printed value for every row; the positive all-sales row is shown and discussed; the IHS approximation is caveated (R1-M5).
+\item Extraction is described precisely, abstract-level figures are marked provisional, and a cross-checked-only sensitivity check is reported (R1-M6, R2-2, R2-3).
+\item Survey reporting follows an explicit selection rule (all seven loss items, range 22--90\%), on a 0--100\% axis, with each sample described (R1-M7).
+\item RQ3 is reformulated around available proxies; convergence categories and confidence ratings are defined (R1-M8).
+\item A public repository with pinned dependencies reproduces every table and figure with \texttt{python run\_all.py}; 41 tests check the printed numbers (R1-M10, R2-3).
+\end{enumerate}
+
+%=====================================================================
+\section*{Reviewer 1}
+\subsection*{Major comments}
+
+\rc{R1-M1.}{Selection of the 14 sources is undocumented; tiers undefined; ``spirit of PRISMA'' without a protocol; the gap claim is unsupported.}
+\status{Done}
+\resp{We agree. No systematic database search was run, and we now say so instead of invoking PRISMA. The library consists of 11 records assembled in an earlier stage of the project plus 3 records added by targeted web search to fill gaps identified in a source assessment.}
+\chg{Sec.~II-A now (i) states that the library is a convenience sample and drops the PRISMA claim and citation; (ii) explains where each record came from; (iii) defines tiers A--D by explicit rules (A: comparison-group design on image-related work, sales or artist occupations; B: primary survey/interview data from artists; C: comparison-group design on an adjacent outcome or population; D: no empirical labor data). New \textbf{Table I} lists all 14 sources with design, data, period, tier, access level and number of extracted rows; Liu~[17], previously in the library but not cited, is now listed. Sec.~I adds a related-work paragraph citing two existing reviews (a systematic review~[11] and a bibliometric review~[12]) and narrows the gap: neither extracts and compares reported labor-market and sales estimates. ``No documented search'' is added to the limitations (Sec.~IV-A). Repository: \texttt{data/extracted/library.csv}.}
+
+\rc{R1-M2.}{$k=6$ and ``6 of 6 negative'' are inconsistent with Table II; the positive all-sales row contradicts ``every estimate with an SE is negative''; the mean of $-17.4\%$ used a row not shown; Teutloff is included although it concerns text skills.}
+\status{Done}
+\resp{The reviewer is right: the selection rule was implicit and the old $k=6$ included a row (Goldberg--Lam human authors) not shown in the table and the Teutloff text-skill row.}
+\chg{Sec.~III-C now states the inclusion rule: rows with a reported SE, a log-type outcome, the latest post window and a human-side volume outcome of image-related work or human-made assets; all-asset totals, interaction terms and Teutloff's text-skill clusters are excluded. This gives $k=5$ rows from 2 studies (Hui jobs and income; Goldberg--Lam human sales, images, authors). All five rows are now in \textbf{Table III}, the positive all-sales row ($+47.7\%$) is shown and discussed in Sec.~III-A (RQ2) and in Table IV, and Teutloff is moved to a separate ``Context: adjacent skills (tier C)'' block. The sentence ``every estimate with a reported SE is negative'' is removed. The exact rows and weights are written to \texttt{reports/paper/pooling\_rows.csv}. With the corrected set, mean of $\Delta = -16.0\%$, fixed effect $-3.1\%$, $Q=93.1$, $I^2=96\%$ (Table V).}
+
+\rc{R1-M3.}{Direction counting treats dependent rows as independent; ``6 of 6'' is really ``3 of 3 studies''; vote counting is weak; ``the only summary the data support'' is too strong.}
+\status{Done}
+\resp{Agreed. We now count directions per study, include the null and positive findings, and follow the SWiM reporting guideline.}
+\chg{Sec.~III-C and Table V: ``of four studies on image-related work or artists, three report declines in a human-side outcome and one (Makridis) reports no clear change, while total sales on the Goldberg--Lam platform rose'' [24]. The phrase ``the only summary that the data support'' is deleted. Abstract and Conclusion use the same wording. The study-level table is in \texttt{reports/paper/study\_directions.csv}.}
+
+\rc{R1-M4.}{The fixed-effect baseline is a straw man; rows are dependent; no random-effects model or prediction interval; $I^2$ should be truncated and in percent; scale not stated; leave-one-study-out preferred.}
+\status{Done}
+\resp{Agreed. Sec.~III-C is now explicitly framed as an illustration of what Eq.~(1) protects against, and the statistics are corrected.}
+\chg{Eq.~(5) now truncates $I^2$ at zero and expresses it in percent; the text states that means are in log points and converted by Eq.~(2). Table V adds a DerSimonian--Laird random-effects mean, $-15.7\%$ [$-23.6$, $-7.0$], with $\hat\tau^2=0.011$ and a 95\% prediction interval of [$-42\%$, $+22\%$] [23], and replaces leave-one-row-out with leave-one-study-out (Hui only: FE $-2.3\%$, RE $-3.1\%$; Goldberg--Lam only: FE $-23.3\%$, RE $-24.0\%$). The text notes that the five rows come from two studies and are not independent, and the Conclusion recommends a multilevel model by study for any future pooling. A full multilevel model is not fitted because two studies cannot identify a between-study variance.}
+
+\rc{R1-M5.}{Validity of the percentage re-expression: $+39\%$ vs.\ $+47.7\%$; IHS approximation; reference [20] does not support the interpretation; ``Post 7+'' undefined.}
+\status{Done}
+\resp{(a) The Goldberg--Lam all-sales outcome is $\log(\mathrm{sold}+1)$ with coefficient 0.390 log points; the authors' $+39\%$ reads the log points directly as a percentage, whereas Eq.~(2) gives $100(e^{0.39}-1)=47.7\%$. Both are now shown. (b) Agreed. (c) Agreed. (d) Agreed.}
+\chg{Table III has new columns ``Form; window'' (IHS, log, n/r; years) and ``Printed'' (the authors' own figure) beside our $\Delta$. Sec.~II-C cites Halvorsen and Palmquist [18] for the $e^{b}-1$ interpretation (replacing old [20]) and adds that for IHS outcomes the formula is only an approximation depending on scale and zeros [19]. Sec.~III-A defines ``Post 7+'' (seven or more months after the policy announcement) and the branded-market comparison group. The ``adds no new inference'' wording is removed.}
+
+\rc{R1-M6.}{Extraction reliability: ``automated page reader'' vs.\ ``one reader''; only 10/51 cross-checked; abstract-only and press-only figures in the Abstract; no double extraction.}
+\status{Partly}
+\resp{We clarified the procedure, removed the conflict between the two descriptions, marked provisional figures and added a sensitivity check. A second independent coding pass was not completed before the deadline, and the full texts of Demirci et al.\ and Makridis could not be retrieved (the publishers' PDFs were not accessible to us); we state this as a limitation rather than claim a reliability figure we do not have.}
+\chg{Sec.~II-B: ``Page text was retrieved with an AI-assisted web-page reader, and one coder recorded every number with its location''; the four statuses are defined, including what ``cross-checked'' means. Abstract: the Demirci figure is labelled ``abstract-level, provisional''; the press-only AOI 46\% is no longer quoted as a headline. Sec.~III-C reports a sensitivity analysis restricted to cross-checked rows: $-2.9\%$ (FE) and $-11.7\%$ (RE), same direction. The ``29 tests pass'' sentence is removed from the Results; the Reproducibility section now says the tests check code and printed numbers. Sec.~IV-A lists single coding, no inter-rater agreement and abstract-only access; the Conclusion lists a second coder and full-text extraction as future work.}
+
+\rc{R1-M7.}{Selective survey reporting: ``46--54\%'' while Fig.~3 also shows 62\%, 57\%, 90\%; 90\% not discussed; 26\% missing from the figure; no selection rule; samples not described; axis starts at 20\%.}
+\status{Done}
+\chg{Sec.~III-B and Fig.~2 now follow an explicit rule: all seven RQ1 items on experienced loss of work or income (excluding subgroup splits, the prior-year edition and a conditional loss-size item) plus four RQ3 proxies, including the 26\% collective-power item. The range is reported as 22\% to 90\% in the Abstract, Sec.~III-B and Table IV. The 90\% item is discussed: it concerns perceived income \emph{opportunities}, while only 54\% report diminished income. Each sample is described (378 professional visual artists; 459 respondents incl.\ 214 professional artists; 549 U.K.\ illustrators; 787 SoA members with an unknown illustrator count, for which no interval is drawn). The axis now runs 0--100\%, and the caption states that the surveys are not comparable. The item-level selection is documented in \texttt{docs/data\_dictionary.md}.}
+
+\rc{R1-M8.}{RQ3 is posed although unanswerable; ``testable'' is inappropriate; convergence criteria undefined; themes not appraised; consent/credit/compensation placed under RQ2 without justification.}
+\status{Done}
+\chg{RQ3 is reformulated a priori in Sec.~I: ``What do the available proxies (negotiation power, client-imposed AI imagery, governance themes) indicate about artists' control over their work?'' The word ``testable'' is removed throughout. Sec.~III-B defines the convergence categories agreement, partial agreement, silence and dissonance [21] and adds a confidence rating per finding in the spirit of GRADE-CERQual [22] (Table IV, new column ``Conf.''). For RQ2, the qualitative cell now cites the Jiang et al.\ theme that buyers at retail and conventions prefer human-made work (a direct sales theme) and Kyi et al.'s finding that all 20 interviewees want compensation for training use, which is a potential revenue stream from human-made assets; consent and credit moved to RQ3.}
+
+\rc{R1-M9.}{Threats to causal interpretation not appraised; ``branded markets'' unexplained; reallocation interpretation speculative; Conclusion too strong.}
+\status{Done}
+\chg{A ``Design appraisal'' paragraph in Sec.~III-A states that all tier-A studies rely on parallel trends, lists the safeguards reported in the material we read (occupation-clustered SEs in Hui et al.; market and month fixed effects with two-way clustering in Goldberg--Lam; randomization inference and a placebo date in Teutloff et al.), says that Demirci et al.\ and Makridis could not be appraised and that pre-trends were not assessed formally, and notes possible data overlap among the freelance-platform studies, which are therefore never combined. Space did not allow a separate risk-of-bias column, so the appraisal is in the text. Branded markets are explained. The reallocation sentence is softened (``may reflect \dots\ the design cannot distinguish''). The Abstract and Conclusion now mention Makridis' null result and the rise in total sales and tie the conclusion to named platforms and outcomes.}
+
+\rc{R1-M10.}{Reproducibility package not verifiable: no link, version, licence, schema or environment; ``Experimental Setup'' without an experiment.}
+\status{Done}
+\chg{The repository URL is in the author block. Sec.~IV-B states the licence (MIT), Python version and pinned \texttt{requirements.txt}, the data dictionary, and the single command \texttt{python run\_all.py}, which regenerates Tables I--V and Figs.~1--2, writes the exact rows behind each table to \texttt{reports/paper/} and runs 41 tests. Old Sec.~III-A is renamed ``Extraction and Verification Procedure'' and moved to Sec.~II-B.}
+
+\subsection*{Minor comments}
+\begin{longtable}{@{}p{0.07\textwidth}p{0.88\textwidth}@{}}
+\toprule
+\# & Response and change\\
+\midrule\endhead
+m1 & \status{Done} Ranges are harmonized and say which outcomes they cover: RQ1 jobs/income $-2\%$ to $-5\%$, image posts $-17\%$ (provisional); RQ2 human-made sales $-31.5\%$; Teutloff ($-24\%$) is reported separately as adjacent context and excluded from all ranges.\\
+m2 & \status{Done} One vocabulary of four statuses (Sec.~II-B), with a ``Not retr.'' column in Table II; code identifiers are no longer used in the running text. The pipeline figure was removed.\\
+m3 & \status{Done} Branded markets defined; selection rule stated; each Table III row carries its reference number; window column added.\\
+m4 & \status{Done} Fig.~1: larger fonts, legend below the plot area, axis $-45\%$ to $+75\%$ with a zero line so the $+47.7\%$ all-sales row is visible; colours mark pooled rows, non-pooled rows with an SE, and rows without an SE; the novice row is labelled ``compl.\ skills'' and coloured as not pooled. ``Post 7+'' is defined in Sec.~III-A.\\
+m5 & \status{Done} Fig.~2: one label format ``(source, $n$)'', all values rounded to integers, abbreviations J, AOI, SoA, L defined in the caption.\\
+m6 & \status{Done} Jiang et al.\ 2026 [8] is cited where its themes are used and is distinguished from Jiang et al.\ 2023 [2] in Table I; Goldberg and Lam [5], Teutloff et al.\ [13] and Lovato et al.\ [7] are now cited in Sec.~III-D (also R2).\\
+m7 & \status{Done} Sec.~III-D states that the caveats of all 147 rows were reviewed and five discrepancies found, and which value is used (Teutloff: 24\%, from the results section). We checked the Lovato rows: the ownership items are single-choice Likert rows summing to 102.4--102.6\%, which rounding cannot explain; the multi-select compensation item is \emph{not} flagged.\\
+m8 & \status{Done} [1] now has pages 889--942; [6] Makridis has DOI link and ``online first''; [10] AOI and [14] SoA have a URL, access date and the secondary source; [8] is now cited as an extended abstract (``Ext.\ Abstr.\ CHI'').\\
+m9 & \status{Done} The training-data concern in Sec.~I is now supported by Jiang et al.\ 2023 [2] only; Glaze [16] is kept in the library as tier D.\\
+m10 & \status{Done} Naming: ``Hui et al.'' and ``Goldberg and Lam'' for the authors, ``Hui'' and ``Goldberg--Lam'' as labels for their estimates in tables, figures and lists (the ``G\&L'' abbreviation is removed); American spelling throughout.\\
+m11 & \status{Done} Table IV column widths changed so that RQ labels no longer run into the next column; caption above the table.\\
+m12 & \status{Done} Contribution (2) now reads ``under which unlike outcomes are not pooled, except in one illustrative baseline''.\\
+m13 & \status{Done} Sec.~IV-A: ``the econometric data end between 2023 and 2024, while the surveys run from 2024 to 2026''.\\
+m14 & \status{Done} Sec.~IV-A adds the missing search strategy, possible data overlap between platform studies and the lack of a formal quality appraisal beyond tiers and design notes.\\
+\bottomrule
+\end{longtable}
+
+%=====================================================================
+\section*{Reviewer 2}
+\subsection*{Major comments}
+
+\rc{R2-1.}{Missing search strategy, inclusion criteria and tier rubric; unclear whether Zhou and Lee (old [23]) belong to the library.}
+\status{Done}
+\chg{See R1-M1. Table I lists all 14 library sources; Zhou and Lee (now [15]) are in the library as tier C (adjacent outcome: productivity on an art platform) and are used only as context.}
+
+\rc{R2-2.}{Heavy reliance on single-read and abstract-only extractions; retrieve full texts of [8] and [11]; double-code a subset and report Cohen's $\kappa$.}
+\status{Partly}
+\resp{See R1-M6. The Demirci and Makridis figures are marked provisional, carry no weight in any calculation (they have no SE) and are listed under future work. Double coding was not completed before the camera-ready deadline, so no $\kappa$ is reported; instead we report a cross-checked-only sensitivity analysis, and the limitation is stated in Sec.~IV-A.}
+
+\rc{R2-3.}{Unspecified automated extraction tool; reviewers cannot verify the 29 tests.}
+\status{Done}
+\chg{Sec.~II-B describes the AI-assisted web-page reader and the single-coder procedure. Camera-ready review is no longer double-blind, so the repository link is given in the paper; the test suite (now 41 tests, including checks that the regenerated numbers equal the printed ones) runs with \texttt{python run\_all.py}.}
+
+\rc{R2-4.}{Add a random-effects estimator or justify why not; clarify why the positive all-sales estimate is excluded from the $k=6$ count.}
+\status{Done}
+\chg{See R1-M2 and R1-M4: DerSimonian--Laird mean, $\hat\tau^2$ and prediction interval are in Table V; the inclusion rule excludes all-asset totals because they mix human and generated assets, and the positive row is now shown in Table III, Fig.~1 and Table IV.}
+
+\subsection*{Minor comments}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.70\textwidth}@{}}
+\toprule
+Comment & Response and change\\
+\midrule\endhead
+Missing minus sign before 12.3\% & \status{Done} The sentence was rewritten; all signs checked (``between about $-3\%$ and $-23\%$'').\\
+Table II caption: $+39\%$ vs.\ $+47.7\%$; N/R vs.\ n/r & \status{Done} Table III shows both values and Sec.~III-A explains the difference (log points read as percent vs.\ Eq.~(2)); ``n/r'' is lowercase everywhere.\\
+Missing in-text citations & \status{Done} Jiang et al.\ [8], Goldberg and Lam [5], Teutloff et al.\ [13] and Lovato et al.\ [7] now carry citations in Secs.~III-B and III-D.\\
+Table III caption placement and wrapping & \status{Done} Caption above the table (IEEE style); column widths adjusted and the RQ labels broken deliberately (``RQ1 / paid work'') so they no longer wrap awkwardly.\\
+\bottomrule
+\end{longtable}
+
+\section*{Instructor's recommendation (Task 4)}
+\rc{}{Proofread once more and check that every claim in the Abstract is supported by a number in Results.}
+\chg{Every number in the Abstract now appears in the Results or a table: 14 sources (Table I); 51/76/20 rows (Table II); $-2\%$ to $-5\%$ (Table III); $-17\%$ (Table III); $-31.5\%$ and $+47.7\%$ (Table III); ``no clear earnings change'' ($\approx 0$, Table III); ``three of four studies'' (Table V); seven items and 22\%--90\% (Sec.~III-B, Fig.~2); $-3.1\%$ and $-15.7\%$ with a prediction interval crossing zero (Table V). Each of these values is also checked by an automated test (\texttt{tests/test\_paper\_results.py}).}
+
+\end{document}
